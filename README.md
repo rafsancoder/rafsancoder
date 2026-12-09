@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Rafsan's Robotics Lab. Asikul Haque Rafsan: Robotics, Embedded Systems, AI and IoT. Building things that sense, think and move. A small robot called R-01 waves from the right side of a blueprint grid." src="assets/hero-dark.svg" width="100%">
+  <img alt="Rafsan's Robotics Lab. Asikul Haque Rafsan: Robotics, Embedded Systems, AI and IoT. Building things that sense, think and move. A drafting grid fades into a sunlit forest floor, where a yellow industrial robot called R-01 waves and tends a small pink flower." src="assets/hero-dark.svg" width="100%">
 </picture>
 
 ## Hi, I'm Rafsan
@@ -70,7 +70,7 @@ I like work I can check on a real board or in a simulator, and I keep notes on w
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
-  <img alt="Contribution grid for the last year drawn as an LED matrix, with total contributions, active days, longest streak and busiest day. A small rover patrols the rail underneath." src="assets/activity-dark.svg" width="100%">
+  <img alt="Contribution grid for the last year drawn as an LED matrix, with total contributions, active days, longest streak and busiest day. A tiny yellow robot patrols the rail underneath." src="assets/activity-dark.svg" width="100%">
 </picture>
 
 <sub>Built from my public GitHub contribution calendar by a weekly GitHub Action in this repository. It counts the same things as the graph on my profile.</sub>
@@ -89,3 +89,9 @@ I like work I can check on a real board or in a simulator, and I keep notes on w
 - **Portfolio:** [rafsancoder.github.io/my_portfolio-](https://rafsancoder.github.io/my_portfolio-/)
 
 I'm happy to talk about embedded systems, robotics projects or course collaborations.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+  <img alt="Footer: a small yellow robot parked beside a growing sprout on the forest floor." src="assets/footer-dark.svg" width="100%">
+</picture>

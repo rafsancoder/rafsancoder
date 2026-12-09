@@ -4,65 +4,81 @@ How the profile is put together, so it can be maintained without guesswork.
 
 ## Idea
 
-The profile reads like a page from a lab notebook: a blueprint grid, thin circuit traces, and one small robot (R-01) that is clearly alive but never distracting. Everything is drawn in SVG and stored in this repository. There are no external images, fonts, counters or badges.
+The profile picture shows a yellow-orange industrial robot resting in a sunlit forest. The profile extends that picture: an engineer's drafting sheet on the left slowly gives way to a mossy forest floor on the right, where R-01 (a yellow field robot drawn for this profile) works and looks after a small flower. One circuit trace on the sheet ends in a leaf, where the drawing meets the forest.
+
+Everything is drawn in SVG and stored in this repository. There are no external images, fonts, counters or badges.
 
 ## Palette
 
+Sampled from the profile picture with Pillow (median colours of hue/saturation masks over a 230 px copy), then adjusted for contrast:
+
+| Sampled region | Sample | Used as |
+|---|---|---|
+| Robot armour, mid tone | `#986111`–`#AB7B17` | armour shadow `#9A6518`; armour `#D9A329` and highlight `#EDBE4A` lifted to read as painted metal |
+| Darkest forest | `#181E19` | dark background `#141B17` |
+| Ferns | `#687030`–`#7E8E40` | moss `#7E8C47`, fern `#5F7536` / `#8FA052` |
+| Sun haze | `#E3D08C` | sun glow and rays `#E8D08A`, light background `#F2EDDA` |
+| Flower | `#E0B7B8` | flower petals `#E6B3BF` (used only on the flower) |
+
 | Role | Dark | Light |
 |---|---|---|
-| Background | `#101820` navy | `#F3F7F9` |
-| Panel | `#192630` | `#FFFFFF` |
-| Line / metal | `#B9C9D4` silver | `#7F95A3` |
-| Accent 1 | `#67D5CF` teal | `#1C8C86` (darker for contrast) |
-| Accent 2 | `#FFC776` amber | `#B9770E` (darker for contrast) |
-| Text | `#EDF4F6` | `#101820` |
-| Muted text | `#9BAEB9` | `#46596A` |
+| Background | `#141B17` | `#F2EDDA` |
+| Text | `#EEE7CC` | `#1D2519` |
+| Muted text | `#AEB194` | `#4E5942` |
+| Gold (subtitle, pulses) | `#D9A329` | `#8A5A12` (darker for contrast) |
+| Label | `#A3B266` | `#56693A` |
 
-The robot's visor and chest screens stay dark in both themes, so its LED eyes look the same everywhere.
-
-Fonts are system stacks (`Segoe UI`/Helvetica/Arial and `ui-monospace`/Consolas). SVGs shown through `<img>` cannot load web fonts.
+The robot keeps the same paint in both themes. All colours live in `scripts/palette.py`.
 
 ## Files
 
-| File | What it is | How it is made |
+| File | What it is | Made by |
 |---|---|---|
-| `assets/hero-dark.svg`, `assets/hero-light.svg` | Hero banner with the R-01 mascot | `python scripts/build_hero.py` |
-| `assets/activity-dark.svg`, `assets/activity-light.svg` | Contribution "LED matrix" panel | `scripts/build_activity.py`, run weekly by `.github/workflows/activity.yml` |
-| `assets/projects/*.jpg` | Real screenshots taken from my own public repositories, resized to 820 px | by hand (see below) |
+| `assets/hero-{dark,light}.svg` | Hero banner with R-01 | `python scripts/build_hero.py` |
+| `assets/footer-{dark,light}.svg` | Closing strip with a parked mini R-01 | `python scripts/build_hero.py` |
+| `assets/activity-{dark,light}.svg` | Contribution "LED matrix" panel | `scripts/build_activity.py`, run weekly by `.github/workflows/activity.yml` |
+| `assets/projects/*.jpg` | Real screenshots from my own public repositories, resized to 820 px | by hand |
+| `scripts/palette.py`, `scripts/robot.py` | Shared colours and the R-01 drawing | imported by the build scripts |
 
-The README switches between the dark and light files with `<picture>` and `prefers-color-scheme`.
+The README switches between dark and light files with `<picture>` and `prefers-color-scheme`. Each `<img>` fallback points to the dark version.
 
 ## R-01 animations (SMIL only, no JavaScript)
 
+One 16-second loop tells a small story. R-01 rests, waves hello, glances to the left, then leans its head towards the flower and touches it with its gripper, and the flower glows softly before everything settles back. Other motion runs on loops of different lengths, so the robot never repeats in lockstep:
+
 | Part | Motion | Loop |
 |---|---|---|
-| Body | bobs 4 px up and down; the ground shadow shrinks and grows to match | 4 s |
-| Eyes | blink (height squeeze) | 5.2 s |
-| Eyes | glance right, back, left, back | 12 s |
-| Head | tilts 4° and returns | 13 s |
-| Right arm | rests, then waves twice and lowers | 10 s |
-| Left arm | sways 4° | 4 s |
-| Antenna | soft glow and expanding ring | 3 s |
-| Chest screen | scrolling ECG-style waveform | 2.6 s |
-| Status LEDs | power breathes, link fades teal ↔ amber, activity pulses | 5 / 9 / 3.5 s |
-| Circuit traces | short signal pulses travel along two traces | 6 s, 4.5 s |
-| SENSE / THINK / MOVE | chips light up one after another | 3.6 s |
+| Body | breathes 2.5 px up and down; the shadow follows | 4.5 s |
+| Eyes | blink | 5.3 s |
+| Eyes | glance left, then down at the flower | 16 s |
+| Head | small tilt while waving; leans 8° towards the flower | 16 s |
+| Right arm | waves, rests, reaches to the flower | 16 s |
+| Left arm | sways 3° | 4.5 s |
+| Antenna and side lens | sensor ping (expanding ring) | 3.2 s |
+| Visor | faint scan line sweeps across | 9 s |
+| Chest | amber LED breathes, middle LED turns amber while touching the flower, signal-meter bars | 3–16 s |
+| Flower | sways; nods and glows when touched | 7 s / 16 s |
+| Scene | ferns sway, golden dust drifts up, light rays breathe, gold pulse on the circuit trace | 6–24 s |
 
-All motion uses spline easing, small distances and no full-area flashes. The loops have different lengths, so the robot does not repeat the same pose in lockstep.
-
-Limitation: SMIL ignores `prefers-reduced-motion`, so these animations cannot be switched off for visitors who ask for reduced motion. The motion is kept small for that reason.
+Motion uses spline easing and small distances, with no flashing.
 
 ## Activity panel
 
-- Data: the GitHub GraphQL contribution calendar for the profile owner (the same data as the graph on the profile page).
-- Shows: last ~12 months as an LED matrix using GitHub's own quartile levels, plus total contributions, active days, longest streak and busiest day. Hovering a cell (where the viewer supports it) shows the date and count.
-- Workflow: weekly on Mondays and on demand (`workflow_dispatch`). Top-level `permissions: {}`; the job only gets `contents: write` to commit the two SVGs. The one action used, `actions/checkout`, is pinned to a full commit SHA.
-- Fallback: if the API call fails, the script exits with an error before writing anything, so the last committed SVGs stay on the profile.
+- **Data:** the GitHub GraphQL contribution calendar for the profile owner, the same data as the graph on the profile page.
+- **Colours:** cells go from shaded moss to sunlit gold, so busier days catch more light. The busiest day gets a gold ring. A mini R-01 patrols the rail and scans the matrix with its lamp.
+- **Workflow:** weekly and on demand. It has top-level `permissions: {}`, and the job gets only `contents: write`. `actions/checkout` is pinned to a full commit SHA.
+- **Fallback:** if the API call fails, the script stops before writing, so the last committed SVGs stay on the profile.
+
+## Limitations
+
+- SMIL ignores `prefers-reduced-motion`, so the motion is kept small. Viewers that do not run SMIL show the first frame, a complete still image.
+- Wide SVGs scale down on phones, so the activity panel's small labels get hard to read. The numbers are also in the image alt text.
+- The DSP screenshot keeps its original matplotlib colour map. It is a real result and is not recoloured.
 
 ## Maintenance
 
-- **Change the banner text or colours:** edit `scripts/build_hero.py`, run it, and commit the two SVGs.
+- **Change text or colours:** edit `scripts/palette.py` or `scripts/build_hero.py`, run `python scripts/build_hero.py`, and commit the SVGs.
 - **Refresh activity now:** Actions → *Update activity panel* → *Run workflow*. Locally: `GITHUB_TOKEN=$(gh auth token) python scripts/build_activity.py`.
 - **Update the pinned action:** look up the new release tag of `actions/checkout`, replace the SHA, and keep the version comment.
-- **Add a project:** use only real results and real screenshots. Put images in `assets/projects/`, at most ~820 px wide, JPEG quality ~82, and give each one alt text.
-- **Validate:** every SVG must parse as XML (`python -c "import xml.dom.minidom,sys; [xml.dom.minidom.parse(f) for f in sys.argv[1:]]" assets/*.svg`).
+- **Add a project:** use only real results and screenshots. Images go in `assets/projects/`, at most ~820 px wide, JPEG quality ~82, each with alt text.
+- **Validate:** `python -c "import xml.dom.minidom,glob; [xml.dom.minidom.parse(f) for f in glob.glob('assets/*.svg')]"`.
