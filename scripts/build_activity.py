@@ -20,6 +20,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from palette import MONO, SANS, THEMES as P
+from robot import mini_robot
+
 ROOT = Path(__file__).resolve().parent.parent
 LOGIN = os.environ.get("PROFILE_LOGIN", "rafsancoder")
 
@@ -40,21 +43,19 @@ LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH
 
 THEMES = {
     "dark": {
-        "bg": "#101820", "panel": "#192630", "edge": "#2C3E4B", "silver": "#B9C9D4",
-        "teal": "#67D5CF", "amber": "#FFC776", "text": "#EDF4F6", "muted": "#9BAEB9",
-        "cells": ["#1E2D38", "#24525A", "#33807F", "#4CAFAA", "#67D5CF"],
-        "grid": "#67D5CF", "grid_op": "0.05",
+        "bg": P["dark"]["bg"], "panel": P["dark"]["panel"], "edge": "#2E3B2C", "silver": P["dark"]["muted"],
+        "teal": P["dark"]["label"], "amber": P["dark"]["gold"], "text": P["dark"]["text"], "muted": P["dark"]["muted"],
+        # moss in the shade, then sunlit gold: busier days catch more light
+        "cells": ["#212B22", "#3B4D2E", "#67793A", "#B48A2C", "#E0AE3A"],
+        "grid": P["dark"]["grid"], "grid_op": "0.045", "beam": P["dark"]["sun"],
     },
     "light": {
-        "bg": "#F3F7F9", "panel": "#FFFFFF", "edge": "#C9D7DF", "silver": "#7F95A3",
-        "teal": "#1C8C86", "amber": "#B9770E", "text": "#101820", "muted": "#46596A",
-        "cells": ["#E3ECF1", "#A9DDD9", "#6CC3BD", "#2FA39C", "#16736E"],
-        "grid": "#1C5C70", "grid_op": "0.06",
+        "bg": P["light"]["bg"], "panel": P["light"]["panel"], "edge": "#D2CDAE", "silver": P["light"]["muted"],
+        "teal": P["light"]["label"], "amber": "#B07418", "text": P["light"]["text"], "muted": P["light"]["muted"],
+        "cells": ["#E4DFC6", "#C5CC97", "#93A55A", "#C9952F", "#9A6413"],
+        "grid": P["light"]["grid"], "grid_op": "0.06", "beam": P["light"]["sun"],
     },
 }
-
-SANS = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace"
 
 
 def fetch() -> dict:
@@ -151,13 +152,12 @@ def build(cal: dict, theme: str) -> str:
   <line x1="{gx}" y1="{rail_y + 13}" x2="{gx + grid_w}" y2="{rail_y + 13}" stroke="{t['edge']}" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
   <g>
     <animateTransform attributeName="transform" type="translate" values="{gx} {rail_y};{gx + grid_w - 34} {rail_y};{gx} {rail_y}" keyTimes="0;0.5;1" dur="36s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>
-    <path d="M17 -34 L5 -4 H29 Z" fill="{t['teal']}" opacity="0.12"/>
-    <line x1="17" y1="-4" x2="17" y2="-12" stroke="{t['silver']}" stroke-width="2"/>
-    <circle cx="17" cy="-14" r="3" fill="{t['amber']}"/>
-    <rect x="2" y="-4" width="30" height="12" rx="4" fill="{t['panel']}" stroke="{t['silver']}" stroke-width="2"/>
-    <rect x="20" y="-1" width="8" height="5" rx="2" fill="{t['teal']}"/>
-    <circle cx="9" cy="10" r="4" fill="{t['panel']}" stroke="{t['silver']}" stroke-width="2"/>
-    <circle cx="25" cy="10" r="4" fill="{t['panel']}" stroke="{t['silver']}" stroke-width="2"/>
+    <g transform="translate(0 -16)">
+      <path d="M22 5 L6 -44 H44 Z" fill="{t['beam']}" opacity="0.10">
+        <animate attributeName="opacity" values="0.04;0.16;0.04" dur="3s" repeatCount="indefinite"/>
+      </path>
+      {mini_robot()}
+    </g>
   </g>"""
 
     # legend
