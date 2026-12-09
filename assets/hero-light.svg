@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Rafsan's Robotics Lab: Asikul Haque Rafsan</title>
+  <desc id="desc">Banner with the name Asikul Haque Rafsan, the subtitle Robotics, Embedded Systems, AI and IoT, and the tagline Building things that sense, think and move. On the right, a small animated robot called R-01 blinks, glances around, shows a waveform on its chest and waves now and then, on a blueprint grid with circuit traces.</desc>
+  <defs>
+    <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#1C5C70" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <pattern id="gridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#gridMinor)"/>
+      <path d="M100 0H0V100" fill="none" stroke="#1C5C70" stroke-opacity="0.11" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="gridMask"><rect width="1200" height="420" fill="url(#fade)"/></mask>
+    <clipPath id="chestClip"><rect x="80" y="176" width="80" height="38" rx="6"/></clipPath>
+    <clipPath id="frame"><rect width="1200" height="420" rx="18"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#frame)">
+  <rect width="1200" height="420" fill="#F3F7F9"/>
+  <rect width="1200" height="420" fill="url(#gridMajor)" mask="url(#gridMask)"/>
+
+  <!-- drafting marks -->
+  <g stroke="#B4C6D1" stroke-width="1.5" fill="none">
+    <path d="M24 44V24H44"/><path d="M1156 24H1176V44"/><path d="M24 376V396H44"/>
+  </g>
+  <text x="1176" y="406" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.5" fill="#46596A" opacity="0.8">SHEET 01 / R-01 MASCOT</text>
+
+  <path d="M40 372 H300 L322 350 H520 L540 330 H640" fill="none" stroke="#B4C6D1" stroke-width="2"/>
+  <path d="M640 330 H700 L720 310 H790" fill="none" stroke="#B4C6D1" stroke-width="2"/>
+  <path d="M1170 60 V120 L1150 140 V230" fill="none" stroke="#B4C6D1" stroke-width="2"/>
+  <path d="M640 372 H760 L780 392 H1180" fill="none" stroke="#B4C6D1" stroke-width="2"/>
+  <circle cx="40" cy="372" r="4.5" fill="#F3F7F9" stroke="#B4C6D1" stroke-width="2"/>
+  <circle cx="640" cy="330" r="4.5" fill="#F3F7F9" stroke="#B4C6D1" stroke-width="2"/>
+  <circle cx="790" cy="310" r="4.5" fill="#F3F7F9" stroke="#B4C6D1" stroke-width="2"/>
+  <circle cx="1170" cy="60" r="4.5" fill="#F3F7F9" stroke="#B4C6D1" stroke-width="2"/>
+  <circle cx="1150" cy="230" r="4.5" fill="#F3F7F9" stroke="#B4C6D1" stroke-width="2"/>
+  <circle cx="640" cy="372" r="4.5" fill="#F3F7F9" stroke="#B4C6D1" stroke-width="2"/>
+  <circle cx="1180" cy="392" r="4.5" fill="#F3F7F9" stroke="#B4C6D1" stroke-width="2"/>
+  <path d="M40 372 H300 L322 350 H520 L540 330 H640" fill="none" stroke="#1C8C86" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="26 900" opacity="0.8"><animate attributeName="stroke-dashoffset" values="26;-640" dur="6s" repeatCount="indefinite"/></path>
+  <path d="M1170 60 V120 L1150 140 V230" fill="none" stroke="#B9770E" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="18 400" opacity="0.7"><animate attributeName="stroke-dashoffset" values="18;-200" dur="4.5s" begin="1.5s" repeatCount="indefinite"/></path>
+
+  <!-- left column: identity -->
+  <text x="60" y="92" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="15" letter-spacing="3" fill="#1C8C86">RAFSAN'S ROBOTICS LAB</text>
+  <text x="58" y="160" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#101820">Asikul Haque Rafsan</text>
+  <text x="60" y="206" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#B9770E">Robotics · Embedded Systems · AI · IoT</text>
+  <text x="60" y="250" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" fill="#46596A">Building things that sense, think and move.</text>
+  <g transform="translate(60 300)"><rect width="86" height="30" rx="15" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5"/><circle cx="17" cy="15" r="4.5" fill="#1C8C86" opacity="0.3"><animate attributeName="opacity" values="0.3;1;1;0.3;0.3" keyTimes="0;0.08;0.3;0.38;1" dur="3.6s" begin="0.0s" repeatCount="indefinite"/></circle><text x="50.0" y="20" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="1.5" fill="#46596A">SENSE</text></g>
+  <path d="M152 315 h14" stroke="#B4C6D1" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(172 300)"><rect width="86" height="30" rx="15" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5"/><circle cx="17" cy="15" r="4.5" fill="#1C8C86" opacity="0.3"><animate attributeName="opacity" values="0.3;1;1;0.3;0.3" keyTimes="0;0.08;0.3;0.38;1" dur="3.6s" begin="1.2s" repeatCount="indefinite"/></circle><text x="50.0" y="20" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="1.5" fill="#46596A">THINK</text></g>
+  <path d="M264 315 h14" stroke="#B4C6D1" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(284 300)"><rect width="86" height="30" rx="15" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5"/><circle cx="17" cy="15" r="4.5" fill="#1C8C86" opacity="0.3"><animate attributeName="opacity" values="0.3;1;1;0.3;0.3" keyTimes="0;0.08;0.3;0.38;1" dur="3.6s" begin="2.4s" repeatCount="indefinite"/></circle><text x="50.0" y="20" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="1.5" fill="#46596A">MOVE</text></g>
+
+  
+  <g id="robot" transform="translate(800 8) scale(1.12)">
+    <!-- ground shadow breathes against the body bob -->
+    <ellipse cx="120" cy="330" rx="84" ry="7" fill="#101820" opacity="0.16">
+      <animate attributeName="rx" values="84;76;84" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>
+    </ellipse>
+
+    <!-- drive base: stays on the ground -->
+    <g id="base">
+      <rect x="96" y="274" width="48" height="16" rx="4" fill="#DCE6EC" stroke="#7F95A3" stroke-width="2"/>
+      <rect x="52" y="288" width="136" height="36" rx="18" fill="#DCE6EC" stroke="#7F95A3" stroke-width="3"/>
+      <g fill="#FFFFFF" stroke="#7F95A3" stroke-width="2.5">
+        <circle cx="74" cy="306" r="10"/><circle cx="120" cy="306" r="10"/><circle cx="166" cy="306" r="10"/>
+      </g>
+      <g fill="#7F95A3"><circle cx="74" cy="306" r="3"/><circle cx="120" cy="306" r="3"/><circle cx="166" cy="306" r="3"/></g>
+    </g>
+
+    <!-- upper body: bobs gently -->
+    <g id="upper">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>
+
+      <!-- left arm (viewer's left): small idle sway -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 52 180;4 52 180;0 52 180" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>
+        <rect x="30" y="172" width="22" height="70" rx="11" fill="#FFFFFF" stroke="#7F95A3" stroke-width="3"/>
+        <circle cx="41" cy="250" r="12" fill="#DCE6EC" stroke="#7F95A3" stroke-width="3"/>
+      </g>
+
+      <!-- right arm: waits, then waves hello, then rests (10 s loop) -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 196 180;0 196 180;-138 196 180;-160 196 180;-138 196 180;-160 196 180;-138 196 180;0 196 180;0 196 180" keyTimes="0;0.58;0.64;0.68;0.72;0.76;0.80;0.88;1" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"/>
+        <rect x="188" y="172" width="22" height="70" rx="11" fill="#FFFFFF" stroke="#7F95A3" stroke-width="3"/>
+        <circle cx="199" cy="250" r="12" fill="#DCE6EC" stroke="#7F95A3" stroke-width="3"/>
+      </g>
+
+      <!-- torso -->
+      <rect x="58" y="158" width="124" height="118" rx="22" fill="#FFFFFF" stroke="#7F95A3" stroke-width="3"/>
+      <circle cx="66" cy="180" r="9" fill="#DCE6EC" stroke="#7F95A3" stroke-width="2.5"/>
+      <circle cx="174" cy="180" r="9" fill="#DCE6EC" stroke="#7F95A3" stroke-width="2.5"/>
+
+      <!-- chest screen with a scrolling waveform -->
+      <rect x="78" y="174" width="84" height="42" rx="8" fill="#101820"/>
+      <g clip-path="url(#chestClip)">
+        <path d="M0 20 l10 0 l4 -6 l4 12 l4 -18 l4 18 l3 -6 l13 0 l10 0 l4 -6 l4 12 l4 -18 l4 18 l3 -6 l13 0 l10 0 l4 -6 l4 12 l4 -18 l4 18 l3 -6 l13 0 l10 0 l4 -6 l4 12 l4 -18 l4 18 l3 -6 l13 0" transform="translate(80 175)" fill="none" stroke="#67D5CF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.95">
+          <animateTransform attributeName="transform" type="translate" values="80 175;38 175" dur="2.6s" repeatCount="indefinite"/>
+        </path>
+      </g>
+
+      <!-- status LEDs: power (steady), link (teal/amber), activity (slow pulse) -->
+      <circle cx="98" cy="236" r="6" fill="#67D5CF">
+        <animate attributeName="opacity" values="1;0.75;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>
+      </circle>
+      <circle cx="120" cy="236" r="6" fill="#67D5CF">
+        <animate attributeName="fill" values="#67D5CF;#67D5CF;#FFC776;#FFC776;#67D5CF" keyTimes="0;0.45;0.55;0.85;1" dur="9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="142" cy="236" r="6" fill="#FFC776" opacity="0.35">
+        <animate attributeName="opacity" values="0.35;0.35;1;0.35;0.35" keyTimes="0;0.3;0.5;0.7;1" dur="3.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"/>
+      </circle>
+      <text x="120" y="262" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="2" fill="#46596A">R-01</text>
+
+      <!-- neck -->
+      <rect x="104" y="144" width="32" height="16" rx="4" fill="#DCE6EC" stroke="#7F95A3" stroke-width="2.5"/>
+
+      <!-- head: tilts now and then -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 120 150;0 120 150;-4 120 150;-4 120 150;0 120 150;0 120 150" keyTimes="0;0.2;0.27;0.4;0.47;1" dur="13s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"/>
+
+        <!-- antenna with a soft pulse -->
+        <line x1="120" y1="50" x2="120" y2="22" stroke="#7F95A3" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="120" cy="16" r="7" fill="#B9770E" fill-opacity="0" stroke="#B9770E" stroke-width="2">
+          <animate attributeName="r" values="7;20" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values="0.7;0" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="120" cy="16" r="7" fill="#B9770E">
+          <animate attributeName="opacity" values="1;0.6;1" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>
+        </circle>
+
+        <rect x="38" y="82" width="14" height="32" rx="5" fill="#DCE6EC" stroke="#7F95A3" stroke-width="2.5"/>
+        <rect x="188" y="82" width="14" height="32" rx="5" fill="#DCE6EC" stroke="#7F95A3" stroke-width="2.5"/>
+        <rect x="48" y="48" width="144" height="98" rx="26" fill="#FFFFFF" stroke="#7F95A3" stroke-width="3"/>
+        <rect x="64" y="64" width="112" height="64" rx="16" fill="#101820"/>
+
+        <!-- LED eyes: glance left/right occasionally, blink every ~5 s -->
+        <g filter="url(#glow)">
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 0;6 0;6 0;0 0;0 0;-6 0;-6 0;0 0" keyTimes="0;0.15;0.2;0.32;0.37;0.62;0.67;0.78;0.83" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"/>
+          <rect x="88" y="80" width="18" height="26" rx="8" fill="#67D5CF">
+            <animate attributeName="height" values="26;26;3;26;26" keyTimes="0;0.9;0.93;0.96;1" dur="5.2s" repeatCount="indefinite"/>
+            <animate attributeName="y" values="80;80;91.5;80;80" keyTimes="0;0.9;0.93;0.96;1" dur="5.2s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="134" y="80" width="18" height="26" rx="8" fill="#67D5CF">
+            <animate attributeName="height" values="26;26;3;26;26" keyTimes="0;0.9;0.93;0.96;1" dur="5.2s" repeatCount="indefinite"/>
+            <animate attributeName="y" values="80;80;91.5;80;80" keyTimes="0;0.9;0.93;0.96;1" dur="5.2s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+        <path d="M108 116 q12 7 24 0" fill="none" stroke="#67D5CF" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+      </g>
+    </g>
+  </g>
+  </g>
+</svg>
